@@ -1,0 +1,9 @@
+# Packet captures may contain sensitive information.
+*.pcap
+*.pcapng
+
+# Common temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
