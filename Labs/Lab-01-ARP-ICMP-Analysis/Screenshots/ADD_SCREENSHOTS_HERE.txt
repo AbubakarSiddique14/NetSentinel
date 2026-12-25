@@ -1,1 +1,0 @@
-Place your genuine Wireshark screenshot(s) in this folder. Rename the image clearly, then link it from the lab README. Check screenshots for personal information before publishing.
