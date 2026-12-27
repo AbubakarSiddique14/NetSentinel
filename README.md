@@ -4,10 +4,6 @@
 
 **A hands-on defensive cybersecurity project focused on network visibility, threat detection, security monitoring, threat hunting, and incident investigation.**
 
-\<p align="center">   \<strong>NETWORK SECURITY • SOC OPERATIONS • THREAT DETECTION • INCIDENT RESPONSE\</strong> \</p>
-
----
-
 ## 📌 Project Overview
 
 **NetSentinel** is a practical cybersecurity lab designed to simulate an enterprise network monitoring and security investigation environment.
