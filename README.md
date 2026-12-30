@@ -1,221 +1,147 @@
-# 🛡️ NetSentinel
-
+# NetSentinel
 ### Enterprise Network Threat Monitoring & Intrusion Detection Lab
 
-**A hands-on defensive cybersecurity project focused on network visibility, threat detection, security monitoring, threat hunting, and incident investigation.**
+NetSentinel is a hands-on defensive cybersecurity project designed to develop practical skills in network traffic analysis, firewall management, security monitoring, intrusion detection, and incident investigation.
 
-## 📌 Project Overview
+The project uses an isolated virtual lab to simulate enterprise network environments, investigate network activity, identify potential security issues, and document defensive security operations.
 
-**NetSentinel** is a practical cybersecurity lab designed to simulate an enterprise network monitoring and security investigation environment.
+## Project Objectives
 
-The project involves building and configuring a virtual network infrastructure, analyzing network traffic, deploying intrusion detection capabilities, collecting security logs, and investigating suspicious activities.
+- Analyze network traffic and communication protocols.
+- Perform network discovery and service enumeration.
+- Configure and investigate network firewalls.
+- Deploy and manage intrusion detection capabilities.
+- Monitor endpoint and network security events.
+- Develop practical SOC Analyst investigation skills.
 
-Rather than focusing only on theoretical concepts, NetSentinel emphasizes practical implementation, technical documentation, security analysis, and evidence-based investigations.
+## Lab Environment
 
-### 🎯 Project Objectives
+| Component | Configuration |
+|---|---|
+| Host Operating System | Windows 11 |
+| Virtualization Platform | VMware Workstation Pro |
+| Security Analysis System | Kali Linux |
+| Endpoint System | Windows 10 |
+| Monitoring Server | Ubuntu Server |
+| Firewall | pfSense |
+| Network Analysis | Wireshark |
+| Intrusion Detection | Suricata |
+| Network Scanning | Nmap |
+| Network Type | VMware Host-only (VMnet2) |
+| Network Subnet | `192.168.20.0/24` |
 
-- Build an isolated enterprise-style virtual network environment.
-- Understand and analyze network communication protocols.
-- Configure and manage firewall security policies.
-- Deploy and configure network intrusion detection.
-- Implement centralized security monitoring.
-- Investigate suspicious network and endpoint activities.
-- Develop practical SOC analysis and incident response skills.
+## Network Architecture
 
----
+| System | IP Address |
+|---|---|
+| pfSense Firewall (LAN) | `192.168.20.1` |
+| Kali Linux | `192.168.20.150` |
+| Windows 10 | `192.168.20.152` |
+| Ubuntu Server | `192.168.20.102` |
 
-## 🏗️ Lab Architecture
+The lab uses pfSense as its LAN gateway and DHCP server. Virtual machines communicate through an isolated VMware host-only network.
 
-NetSentinel uses VMware Workstation to create an isolated virtual cybersecurity environment.
+## Project Progress
 
-### Network Topology
+### Phase 1 — Network Traffic Analysis
 
-```text
-                    INTERNET
-                        |
-                   VMware NAT
-                        |
-                  pfSense Firewall
-                   WAN: 192.168.44.135
-                   LAN: 192.168.20.1
-                        |
-              VMware Host-only VMnet2
-                   192.168.20.0/24
-                        |
-        +---------------+---------------+
-        |               |               |
-     Kali Linux      Windows 10     Ubuntu Server
-     .150            .100           .102
-     Analysis        Endpoint       Monitoring
-                                     & IDS
-```
+| Lab | Topic | Status |
+|---|---|---|
+| Lab 01 | ARP and ICMP Traffic Analysis | Completed |
+| Lab 02 | TCP and UDP Traffic Analysis | Completed |
+| Lab 03 | DNS and DHCP Traffic Analysis | Completed |
 
-### Lab Environment
+### Phase 2 — Network Security and Firewall Management
 
-| Component             | Configuration             |
-| --------------------- | ------------------------- |
-| Host Operating System | Windows 11                |
-| Virtualization        | VMware Workstation Pro    |
-| Firewall              | pfSense                   |
-| Security Analysis     | Kali Linux                |
-| Endpoint System       | Windows 10                |
-| Monitoring Server     | Ubuntu Server             |
-| Network Analyzer      | Wireshark                 |
-| Intrusion Detection   | Suricata                  |
-| Virtual Network       | VMware VMnet2 (Host-only) |
-| Internal Subnet       | `192.168.20.0/24`         |
+| Lab | Topic | Status |
+|---|---|---|
+| Lab 04 | Network Discovery and Enumeration | Completed |
+| Lab 05 | Windows Firewall and Network Connections | Completed |
+| Lab 06 | pfSense Firewall Configuration and Management | Planned |
 
-### Network Inventory
+### Phase 3 — Intrusion Detection System (IDS)
 
-| System          | IP Address       | Purpose                        |
-| --------------- | ---------------- | ------------------------------ |
-| pfSense LAN     | `192.168.20.1`   | Firewall, gateway and DHCP/DNS |
-| Windows 10      | `192.168.20.100` | Endpoint testing               |
-| Ubuntu Server   | `192.168.20.102` | Monitoring and IDS             |
-| Kali Linux      | `192.168.20.150` | Security analysis              |
-| Windows 11 Host | `192.168.20.254` | Host management                |
+- Suricata IDS Deployment and Configuration
+- IDS Rule Management
+- Network Attack Detection
+- Alert Analysis and Investigation
 
-*Note: Network addresses reflect the current lab configuration and may change as the environment evolves.*
+### Phase 4 — Security Information and Event Management (SIEM)
 
----
+- Wazuh SIEM Deployment
+- Endpoint Monitoring
+- Log Collection and Analysis
+- Security Alert Monitoring
 
-## 🧪 Practical Labs
+### Phase 5 — Threat Hunting and Incident Investigation
 
-The project is organized into practical labs covering different areas of defensive cybersecurity.
+- Network Threat Hunting
+- Suspicious Activity Investigation
+- Security Event Correlation
+- Incident Analysis and Documentation
 
-| Lab   | Topic                                             | Status      |
-| ----- | ------------------------------------------------- | ----------- |
-| 01    | ARP and ICMP Traffic Analysis                     | ✅ Completed |
-| 02    | TCP and UDP Traffic Analysis                      | ✅ Completed |
-| 03    | DNS and DHCP Traffic Analysis                     | ✅ Completed |
-| 04    | Network Discovery and Enumeration                 | ⏳ Planned   |
-| 05    | Windows Firewall and Network Connections          | ⏳ Planned   |
-| 06    | pfSense Firewall Configuration and Management     | ⏳ Planned   |
-| 07    | Suricata IDS Deployment                           | ⏳ Planned   |
-| 08    | Suricata Rule Management                          | ⏳ Planned   |
-| 09    | Network Attack Detection                          | ⏳ Planned   |
-| 10    | Security Alert Investigation                      | ⏳ Planned   |
-| 11–14 | Wazuh SIEM and Endpoint Monitoring                | ⏳ Planned   |
-| 15–18 | Threat Hunting and Incident Investigation         | ⏳ Planned   |
-| 19–22 | Integrated SOC Monitoring and Final Investigation | ⏳ Planned   |
+### Phase 6 — SOC Investigation and Reporting
 
-Explore the practical documentation in the [**Labs**](./Labs/) directory.
+- End-to-End Security Investigation
+- Incident Documentation
+- Investigation Findings and Recommendations
+- Final SOC Analyst Report
 
----
+## Skills & Technologies
 
-## 🛠️ Technologies & Tools
+**Network Analysis**
+- Wireshark
+- TCP/IP, UDP, ARP, ICMP, DNS and DHCP
+- Packet inspection and traffic analysis
 
-| Technology         | Purpose                              |
-| ------------------ | ------------------------------------ |
-| VMware Workstation | Virtual lab infrastructure           |
-| Kali Linux         | Security analysis and testing        |
-| pfSense            | Firewall and network management      |
-| Wireshark          | Network packet analysis              |
-| Suricata           | Network intrusion detection          |
-| Ubuntu Server      | Monitoring infrastructure            |
-| Windows 10         | Endpoint security testing            |
-| Wazuh              | Planned SIEM and endpoint monitoring |
+**Network Security**
+- Nmap network discovery and service enumeration
+- pfSense firewall administration
+- Windows Defender Firewall
+- Network security configuration
 
----
+**Security Monitoring**
+- Suricata IDS
+- Security event analysis
+- Network monitoring and investigation
 
-## 🔍 Skills Being Developed
+**Systems & Administration**
+- Kali Linux
+- Windows 10
+- Ubuntu Server
+- VMware Workstation
 
-### Network Analysis
+**Professional Skills**
+- Technical documentation
+- Security evidence collection
+- Network troubleshooting
+- Defensive security investigation
 
-- Packet capture and inspection.
-- TCP, UDP, ARP and ICMP analysis.
-- DNS and DHCP investigation.
-- Network communication troubleshooting.
-
-### Network Security
-
-- Firewall configuration.
-- Network segmentation.
-- DHCP and DNS security monitoring.
-- Intrusion detection and rule management.
-
-### SOC Operations
-
-- Security event monitoring.
-- Alert investigation.
-- Log analysis and correlation.
-- Threat hunting.
-- Incident investigation and reporting.
-
-### Technical Skills
-
-- Linux administration.
-- Virtual network configuration.
-- Security tool deployment.
-- Technical documentation.
-- Evidence collection and analysis.
-
----
-
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 NetSentinel/
-│
 ├── README.md
-│
 ├── Labs/
 │   ├── Lab-01-ARP-ICMP-Analysis/
 │   ├── Lab-02-TCP-UDP-Analysis/
-│   └── Lab-03-DNS-DHCP-Analysis/
-│
+│   ├── Lab-03-DNS-DHCP-Analysis/
+│   ├── Lab-04-Network-Discovery-Enumeration/
+│   └── Lab-05-Windows-Firewall-Network-Connections/
 ├── PCAP_Files/
-│
 └── .gitignore
 ```
 
-Each practical lab contains its own documentation and supporting screenshots.
+Each lab contains its own documentation and supporting screenshot evidence where applicable.
 
-Original packet captures are retained locally and are not published in the repository.
+## Responsible Use
 
----
+All activities are conducted within an isolated virtual laboratory using systems and networks under authorized control. Network captures and screenshots are reviewed for sensitive information before publication.
 
-## 🚀 Project Roadmap
+## Project Status
 
-NetSentinel is being developed in several phases:
+**Status:** Ongoing
 
-| Phase   | Focus Area                                 |
-| ------- | ------------------------------------------ |
-| Phase 1 | Network Traffic Analysis                   |
-| Phase 2 | Network Security and Firewall Management   |
-| Phase 3 | Intrusion Detection with Suricata          |
-| Phase 4 | SIEM and Endpoint Monitoring with Wazuh    |
-| Phase 5 | Threat Hunting and Incident Investigation  |
-| Phase 6 | Integrated SOC Investigation and Reporting |
+**Primary Focus:** Defensive Cybersecurity | Network Security | Security Monitoring | Intrusion Detection | SOC Analysis
 
-The objective is to gradually integrate these technologies into one practical security monitoring environment.
-
----
-
-## 📸 Evidence & Documentation
-
-Every practical lab includes technical documentation and selected screenshots demonstrating the configuration, packet captures, observations, and verification results.
-
-The evidence is organized inside the corresponding lab directories.
-
----
-
-## 🔐 Responsible Use
-
-All experiments are conducted within an isolated virtual lab using systems and resources under authorized control.
-
-This project is intended for defensive cybersecurity education, security monitoring, and practical SOC skill development.
-
----
-
-## 📈 Project Status
-
-**Status:** Active Development
-
-**Project Focus:** Defensive Cybersecurity | Network Monitoring | SOC Analysis | Intrusion Detection | Threat Hunting
-
-**Repository:** [NetSentinel](https://github.com/AbubakarSiddique14/NetSentinel)
-
----
-
-*Building practical defensive cybersecurity skills through implementation, investigation, and continuous learning.*
+This project is continuously evolving through practical laboratory exercises, technical documentation, and defensive security investigations.
